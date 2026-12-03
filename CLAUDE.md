@@ -15,6 +15,8 @@ main ← develop ← feature/<内容>
 ## Claude の作業手順
 
 1. 作業を始める前に `develop` を最新にし、`develop` から `feature/<内容>` を作成する。
+   - セッション開始時に SessionStart フック(`.claude/hooks/session-start-pull.sh`)が fetch し、安全に更新できる場合は `develop` を自動で fast-forward する。
+   - フックから「安全に更新できなかった」と伝えられた場合は、作業を始める前にその内容をユーザーに伝え、どうするか確認する。
 2. 実装が完了し差分ができたら、`npm run lint` と `npm run build` が通ることを確認する。
 3. `feature/<内容>` で commit し、リモートへ push する(確認不要)。
 4. push 後、`develop` 向けの PR を作成する(確認不要)。PR の説明には変更内容・理由・確認方法を書く。
